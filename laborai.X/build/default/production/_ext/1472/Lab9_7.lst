@@ -1,0 +1,416 @@
+MPASM 5.87                        LAB9_7.ASM   11-12-2026  12:34:04         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+Warning[205]: Found directive in column 1. (LIST)
+                      00001 LIST   p=16F84A
+                      00002 #INCLUDE <p16F84a.inc>
+                      00001         LIST
+                      00002 
+                      00003 ;==========================================================================
+                      00004 ; Build date : Jan 06 2020
+                      00005 ;  MPASM PIC16F84A processor include
+                      00006 ; 
+                      00007 ;  (c) Copyright 1999-2020 Microchip Technology, All rights reserved
+                      00008 ;==========================================================================
+                      00009 
+                      00209         LIST
+Warning[205]: Found directive in column 1. (__CONFIG)
+2007   3FF1           00003 __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
+                      00004 
+Warning[207]: Found label after column 1. (Kint0)
+  0000000C            00005  Kint0 EQU 0Ch
+Warning[207]: Found label after column 1. (Kint1)
+  0000000D            00006  Kint1 EQU 0Dh
+Warning[207]: Found label after column 1. (Kint2)
+  0000000E            00007  Kint2 EQU 0Eh
+Warning[207]: Found label after column 1. (Kint3)
+  0000000F            00008  Kint3 EQU 0Fh
+Warning[207]: Found label after column 1. (Kint4)
+  00000010            00009  Kint4 EQU 10h
+Warning[207]: Found label after column 1. (Kint5)
+  00000011            00010  Kint5 EQU 11h
+Warning[207]: Found label after column 1. (Kint6)
+  00000012            00011  Kint6 EQU 12h
+                      00012  
+Warning[207]: Found label after column 1. (E)
+  00000002            00013  E EQU 2
+Warning[207]: Found label after column 1. (RS)
+  00000003            00014  RS EQU 3
+                      00015  
+                      00016  ORG 0x000
+0000   0185           00017  clrf PORTA
+0001   0186           00018  clrf PORTB
+0002   018D           00019  clrf Kint1
+0003   018F           00020  clrf Kint3
+0004   0191           00021  clrf Kint5
+                      00022  
+0005   1683           00023  bsf STATUS, 5
+                      00024  
+0006   3000           00025  movlw b'00000000'
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0007   0086           00026  movwf TRISB
+0008   3000           00027  movlw b'00000'
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0009   0085           00028  movwf TRISA
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+000A   1381           00029  bcf OPTION_REG,7
+MPASM 5.87                        LAB9_7.ASM   11-12-2026  12:34:04         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+000B   1283           00030  bcf STATUS,5
+                      00031  
+000C   2???           00032  call Velin200ms
+000D   3030           00033  movlw b'00110000'
+000E   2???           00034  call Komanda
+                      00035  
+000F   2???           00036  call Velin5ms
+0010   3030           00037  movlw b'00110000'
+0011   2???           00038  call Komanda
+                      00039  
+0012   2???           00040  call Velin5ms
+0013   3030           00041  movlw b'00110000'
+0014   2???           00042  call Komanda
+                      00043  
+                      00044  ;8x2
+0015   2???           00045  call Velin5ms
+0016   3038           00046  movlw b'00111000'
+0017   2???           00047  call Komanda
+                      00048  
+                      00049  ;isjungti
+0018   2???           00050  call Velin5ms
+0019   3008           00051  movlw b'00001000'
+001A   2???           00052  call Komanda
+                      00053  
+                      00054  ;isvalyti
+001B   2???           00055  call Velin5ms
+001C   3001           00056  movlw b'00000001'
+001D   2???           00057  call Komanda
+                      00058  
+001E   2???           00059  call Velin5ms
+001F   3004           00060  movlw b'00000100'
+0020   2???           00061  call Komanda
+                      00062  
+                      00063  ;ijungti ekrana, isjungti mikrsejima
+0021   2???           00064  call Velin5ms
+0022   300C           00065  movlw b'00001100'
+0023   2???           00066  call Komanda
+                      00067  
+                      00068  ; end of initialization
+                      00069  
+Warning[207]: Found label after column 1. (Start)
+0024                  00070  Start
+0024   2???           00071  call Velin5ms
+0025   3001           00072  movlw b'00000001'
+0026   2???           00073  call Komanda
+                      00074  
+0027   2???           00075  call Velin5ms
+0028   3080           00076  movlw b'10000000'
+0029   2???           00077  call Komanda
+                      00078  
+002A   2???           00079  call Velin100mks
+002B   3054           00080  movlw 'T'
+002C   2???           00081  call Duomenys
+MPASM 5.87                        LAB9_7.ASM   11-12-2026  12:34:04         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00082  
+002D   2???           00083  call Velin100mks
+002E   3041           00084  movlw 'A'
+002F   2???           00085  call Duomenys
+                      00086  
+0030   2???           00087  call Velin100mks
+0031   3055           00088  movlw 'U'
+0032   2???           00089  call Duomenys
+                      00090  
+0033   2???           00091  call Velin100mks
+0034   3052           00092  movlw 'R'
+0035   2???           00093  call Duomenys
+                      00094  
+0036   2???           00095  call Velin100mks
+0037   3041           00096  movlw 'A'
+0038   2???           00097  call Duomenys
+                      00098  
+0039   2???           00099  call Velin100mks
+003A   3053           00100  movlw 'S'
+003B   2???           00101  call Duomenys
+                      00102  
+003C   2???           00103  call Velin100mks
+003D   30CE           00104  movlw b'11001110'
+003E   2???           00105  call Duomenys
+                      00106  
+003F   2???           00107  call Velin100mks
+                      00108  
+0040   2???           00109  call Velin2
+0041   301C           00110  movlw b'00011100'
+0042   2???           00111  call Komanda
+                      00112  
+0043   2???           00113  call Velin2
+0044   301C           00114  movlw b'00011100'
+0045   2???           00115  call Komanda
+                      00116  
+0046   2???           00117  call Velin2
+0047   301C           00118  movlw b'00011100'
+0048   2???           00119  call Komanda
+                      00120  
+0049   2???           00121  call Velin5ms
+004A   2???           00122  call Velin2
+004B   2???           00123  goto Start
+                      00124  
+                      00125  
+Warning[207]: Found label after column 1. (Komanda)
+004C                  00126  Komanda
+004C   1185           00127  bcf PORTA, RS
+004D   0086           00128  movwf PORTB
+004E   0000           00129  nop
+004F   0000           00130  nop
+0050   1505           00131  bsf PORTA,E
+0051   0000           00132  nop
+0052   0000           00133  nop
+MPASM 5.87                        LAB9_7.ASM   11-12-2026  12:34:04         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0053   0000           00134  nop
+0054   1105           00135  bcf PORTA,E
+0055   0000           00136  nop
+0056   0000           00137  nop
+0057   0008           00138  return
+                      00139  
+Warning[207]: Found label after column 1. (Duomenys)
+0058                  00140  Duomenys
+0058   1585           00141  bsf PORTA,RS
+0059   0086           00142  movwf PORTB
+005A   0000           00143  nop
+005B   0000           00144  nop
+005C   1505           00145  bsf PORTA,E
+005D   0000           00146  nop
+005E   0000           00147  nop
+005F   0000           00148  nop
+0060   1105           00149  bcf PORTA,E
+0061   0000           00150  nop
+0062   0000           00151  nop
+0063   0008           00152  return
+                      00153  
+                      00154  
+Warning[207]: Found label after column 1. (Velin100mks)
+0064                  00155  Velin100mks
+0064   3021           00156  movlw d'33'
+0065   008C           00157  movwf Kint0
+Warning[207]: Found label after column 1. (ciklas0)
+0066                  00158  ciklas0
+0066   0B8C           00159  decfsz Kint0,1
+0067   2???           00160  goto ciklas0
+0068   0008           00161  return
+                      00162  
+Warning[207]: Found label after column 1. (Velin5ms)
+0069                  00163  Velin5ms
+0069   3007           00164  movlw d'7'
+006A   008E           00165  movwf Kint2
+Warning[207]: Found label after column 1. (ciklas2)
+006B                  00166  ciklas2
+006B   0B8D           00167  decfsz Kint1,1
+006C   2???           00168  goto ciklas2
+006D   0B8E           00169  decfsz Kint2,1
+006E   2???           00170  goto ciklas2
+006F   0008           00171  return
+                      00172  
+Warning[207]: Found label after column 1. (Velin200ms)
+0070                  00173  Velin200ms
+Warning[207]: Found label after column 1. (ciklas3)
+0070                  00174  ciklas3
+0070   0B8D           00175  decfsz Kint1,1
+0071   2???           00176  goto ciklas3
+0072   0B8F           00177  decfsz Kint3,1
+0073   2???           00178  goto ciklas3
+0074   0008           00179  return
+MPASM 5.87                        LAB9_7.ASM   11-12-2026  12:34:04         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00180  
+Warning[207]: Found label after column 1. (Velin1)
+0075                  00181  Velin1
+0075   3013           00182  movlw d'19'
+0076   0090           00183  movwf Kint4
+Warning[207]: Found label after column 1. (ciklas4)
+0077                  00184  ciklas4
+0077   0B8D           00185  decfsz Kint1,1
+0078   2???           00186  goto ciklas4
+0079   0B90           00187  decfsz Kint4,1
+007A   2???           00188  goto ciklas4
+007B   0008           00189  return
+                      00190  
+                      00191  
+Warning[207]: Found label after column 1. (Velin2)
+007C                  00192  Velin2
+007C   3005           00193  movlw d'5'
+007D   0092           00194  movwf Kint6
+Warning[207]: Found label after column 1. (ciklas5)
+007E                  00195  ciklas5
+007E   0B8D           00196  decfsz Kint1,1
+007F   2???           00197  goto ciklas5
+0080   0B91           00198  decfsz Kint5,1
+0081   2???           00199  goto ciklas5
+0082   0B92           00200  decfsz Kint6,1
+0083   2???           00201  goto ciklas5
+0084   0008           00202  return
+                      00203  
+Warning[205]: Found directive in column 1. (END)
+3FF1                  00204 END
+MPASM 5.87                        LAB9_7.ASM   11-12-2026  12:34:04         PAGE  6
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+C                                 00000000
+DC                                00000001
+Duomenys                          00000058
+E                                 00000002
+EEADR                             00000009
+EECON1                            00000088
+EECON2                            00000089
+EEDATA                            00000008
+EEIE                              00000006
+EEIF                              00000004
+F                                 00000001
+FSR                               00000004
+GIE                               00000007
+INDF                              00000000
+INTCON                            0000000B
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+IRP                               00000007
+Kint0                             0000000C
+Kint1                             0000000D
+Kint2                             0000000E
+Kint3                             0000000F
+Kint4                             00000010
+Kint5                             00000011
+Kint6                             00000012
+Komanda                           0000004C
+NOT_PD                            00000003
+NOT_RBPU                          00000007
+NOT_TO                            00000004
+OPTION_REG                        00000081
+PCL                               00000002
+PCLATH                            0000000A
+PORTA                             00000005
+PORTB                             00000006
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+RA0                               00000000
+RA1                               00000001
+RA2                               00000002
+RA3                               00000003
+RA4                               00000004
+RB0                               00000000
+RB1                               00000001
+RB2                               00000002
+RB3                               00000003
+RB4                               00000004
+RB5                               00000005
+RB6                               00000006
+RB7                               00000007
+RBIE                              00000003
+MPASM 5.87                        LAB9_7.ASM   11-12-2026  12:34:04         PAGE  7
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+RBIF                              00000000
+RD                                00000000
+RP0                               00000005
+RP1                               00000006
+RS                                00000003
+STATUS                            00000003
+Start                             00000024
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+TMR0                              00000001
+TMR0IE                            00000005
+TMR0IF                            00000002
+TRISA                             00000085
+TRISA0                            00000000
+TRISA1                            00000001
+TRISA2                            00000002
+TRISA3                            00000003
+TRISA4                            00000004
+TRISB                             00000086
+TRISB0                            00000000
+TRISB1                            00000001
+TRISB2                            00000002
+TRISB3                            00000003
+TRISB4                            00000004
+TRISB5                            00000005
+TRISB6                            00000006
+TRISB7                            00000007
+Velin1                            00000075
+Velin100mks                       00000064
+Velin2                            0000007C
+Velin200ms                        00000070
+Velin5ms                          00000069
+W                                 00000000
+WR                                00000001
+WREN                              00000002
+WRERR                             00000003
+Z                                 00000002
+_CONFIG                           00002007
+_CP_OFF                           00003FFF
+_CP_ON                            0000000F
+_DEVID1                           00002006
+_FOSC_EXTRC                       00003FFF
+_FOSC_HS                          00003FFE
+_FOSC_LP                          00003FFC
+_FOSC_XT                          00003FFD
+_HS_OSC                           00003FFE
+_IDLOC0                           00002000
+_IDLOC1                           00002001
+_IDLOC2                           00002002
+_IDLOC3                           00002003
+_LP_OSC                           00003FFC
+MPASM 5.87                        LAB9_7.ASM   11-12-2026  12:34:04         PAGE  8
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDTE_OFF                         00003FFB
+_WDTE_ON                          00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+_XT_OSC                           00003FFD
+__16F84A                          00000001
+ciklas0                           00000066
+ciklas2                           0000006B
+ciklas3                           00000070
+ciklas4                           00000077
+ciklas5                           0000007E
+
+Errors   :     0
+Warnings :    25 reported,     0 suppressed
+Messages :     3 reported,     0 suppressed
+
+

@@ -1,0 +1,223 @@
+MPASM 5.87                        LAB4_3.ASM   10-1-2026  12:17:48         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001 ;PORTB b mirksi 5hz 50/50
+                      00002     list p=16F84A
+                      00003 #include <p16F84A.inc>
+                      00001         LIST
+                      00002 
+                      00003 ;==========================================================================
+                      00004 ; Build date : Jan 06 2020
+                      00005 ;  MPASM PIC16F84A processor include
+                      00006 ; 
+                      00007 ;  (c) Copyright 1999-2020 Microchip Technology, All rights reserved
+                      00008 ;==========================================================================
+                      00009 
+                      00209         LIST
+Warning[205]: Found directive in column 1. (__CONFIG)
+2007   3FF1           00004 __CONFIG _CP_OFF & _WDT_OFF & _PWRTE_ON & _XT_OSC
+Warning[207]: Found label after column 1. (Var1)
+  0000000C            00005     Var1 EQU 0Ch
+Warning[207]: Found label after column 1. (Var2)
+  0000000D            00006     Var2 EQU 0Dh
+Warning[207]: Found label after column 1. (Var3)
+  0000000E            00007     Var3 EQU 0Eh
+Warning[207]: Found label after column 1. (Var4)
+  0000000F            00008     Var4 EQU 0Fh
+                      00009     ORG 0x000
+                      00010     
+0000   0185           00011     clrf PORTA
+0001   0186           00012     clrf PORTB
+0002   1683           00013     bsf STATUS, 5
+0003   3000           00014     movlw b'00000000'
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0004   0086           00015     movwf TRISB
+0005   3000           00016     movlw b'00000'
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0006   0085           00017     movwf TRISA
+                      00018     
+0007   1283           00019     bcf STATUS, 5
+                      00020     
+Warning[207]: Found label after column 1. (Start)
+0008   3000           00021     Start movlw b'00000'
+0009   0085           00022     movwf PORTA
+000A   30FF           00023     movlw b'11111111'
+000B   0086           00024     movwf PORTB
+                      00025     
+000C   300A           00026     movlw d'10'
+000D   008C           00027     movwf Var1
+                      00028     
+Warning[207]: Found label after column 1. (Cycle1)
+000E   2???           00029     Cycle1 call tenms
+000F   0B8C           00030     decfsz Var1,1
+0010   2???           00031     goto Cycle1
+0011   3000           00032     movlw b'00000000'
+0012   0086           00033     movwf PORTB
+0013   301F           00034     movlw b'11111'
+MPASM 5.87                        LAB4_3.ASM   10-1-2026  12:17:48         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0014   0085           00035     movwf PORTA
+                      00036     
+0015   300A           00037     movlw d'10'
+0016   008D           00038     movwf Var2
+                      00039     
+Warning[207]: Found label after column 1. (Cycle2)
+0017   2???           00040     Cycle2 call tenms
+0018   1805           00041     btfsc PORTA,0
+0019   2???           00042     call tenms
+001A   0B8D           00043     decfsz Var2,1
+001B   2???           00044     goto Cycle2
+                      00045     
+001C   2???           00046     goto Start
+                      00047     
+                      00048     
+                      00049     
+Warning[207]: Found label after column 1. (tenms)
+001D                  00050     tenms
+001D   300D           00051     movlw d'13'
+001E   008F           00052     movwf Var4
+Warning[207]: Found label after column 1. (Cycle)
+001F   0B8E           00053     Cycle decfsz Var3,1
+0020   2???           00054     goto Cycle
+0021   0B8F           00055     decfsz Var4,1
+0022   2???           00056     goto Cycle
+0023   0008           00057     return
+3FF1                  00058     END
+MPASM 5.87                        LAB4_3.ASM   10-1-2026  12:17:48         PAGE  3
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+C                                 00000000
+Cycle                             0000001F
+Cycle1                            0000000E
+Cycle2                            00000017
+DC                                00000001
+EEADR                             00000009
+EECON1                            00000088
+EECON2                            00000089
+EEDATA                            00000008
+EEIE                              00000006
+EEIF                              00000004
+F                                 00000001
+FSR                               00000004
+GIE                               00000007
+INDF                              00000000
+INTCON                            0000000B
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+IRP                               00000007
+NOT_PD                            00000003
+NOT_RBPU                          00000007
+NOT_TO                            00000004
+OPTION_REG                        00000081
+PCL                               00000002
+PCLATH                            0000000A
+PORTA                             00000005
+PORTB                             00000006
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+RA0                               00000000
+RA1                               00000001
+RA2                               00000002
+RA3                               00000003
+RA4                               00000004
+RB0                               00000000
+RB1                               00000001
+RB2                               00000002
+RB3                               00000003
+RB4                               00000004
+RB5                               00000005
+RB6                               00000006
+RB7                               00000007
+RBIE                              00000003
+RBIF                              00000000
+RD                                00000000
+RP0                               00000005
+RP1                               00000006
+STATUS                            00000003
+Start                             00000008
+T0CS                              00000005
+MPASM 5.87                        LAB4_3.ASM   10-1-2026  12:17:48         PAGE  4
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+TMR0                              00000001
+TMR0IE                            00000005
+TMR0IF                            00000002
+TRISA                             00000085
+TRISA0                            00000000
+TRISA1                            00000001
+TRISA2                            00000002
+TRISA3                            00000003
+TRISA4                            00000004
+TRISB                             00000086
+TRISB0                            00000000
+TRISB1                            00000001
+TRISB2                            00000002
+TRISB3                            00000003
+TRISB4                            00000004
+TRISB5                            00000005
+TRISB6                            00000006
+TRISB7                            00000007
+Var1                              0000000C
+Var2                              0000000D
+Var3                              0000000E
+Var4                              0000000F
+W                                 00000000
+WR                                00000001
+WREN                              00000002
+WRERR                             00000003
+Z                                 00000002
+_CONFIG                           00002007
+_CP_OFF                           00003FFF
+_CP_ON                            0000000F
+_DEVID1                           00002006
+_FOSC_EXTRC                       00003FFF
+_FOSC_HS                          00003FFE
+_FOSC_LP                          00003FFC
+_FOSC_XT                          00003FFD
+_HS_OSC                           00003FFE
+_IDLOC0                           00002000
+_IDLOC1                           00002001
+_IDLOC2                           00002002
+_IDLOC3                           00002003
+_LP_OSC                           00003FFC
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDTE_OFF                         00003FFB
+_WDTE_ON                          00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+_XT_OSC                           00003FFD
+__16F84A                          00000001
+MPASM 5.87                        LAB4_3.ASM   10-1-2026  12:17:48         PAGE  5
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+tenms                             0000001D
+
+Errors   :     0
+Warnings :    10 reported,     0 suppressed
+Messages :     2 reported,     0 suppressed
+
+

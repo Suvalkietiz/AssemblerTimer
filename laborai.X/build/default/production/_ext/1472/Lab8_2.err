@@ -1,0 +1,9 @@
+Warning[205] ..\LAB8_2.ASM 2 : Found directive in column 1. (list)
+Warning[205] ..\LAB8_2.ASM 4 : Found directive in column 1. (__CONFIG)
+Warning[207] ..\LAB8_2.ASM 5 : Found label after column 1. (Kint1)
+Message[302] ..\LAB8_2.ASM 12 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] ..\LAB8_2.ASM 14 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] ..\LAB8_2.ASM 16 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Warning[207] ..\LAB8_2.ASM 24 : Found label after column 1. (Start1)
+Warning[207] ..\LAB8_2.ASM 26 : Found label after column 1. (Start2)
+Message[305] ..\LAB8_2.ASM 33 : Using default destination of 1 (file).

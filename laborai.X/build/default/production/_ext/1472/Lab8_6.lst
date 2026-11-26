@@ -1,0 +1,258 @@
+MPASM 5.87                        LAB8_6.ASM   11-5-2026  12:36:20         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001 ;====================================================================
+                      00002 ; Laboratorinis darbas Nr. 8 (B dalis)
+                      00003 ; Programa: Generatorius ir laiko skai?iavimo programa su pertrauktimi
+                      00004 ; Mikrovaldiklis: PIC16F84A
+                      00005 ; Kvarcinio rezonatoriaus da?nis: 4 MHz
+                      00006 ;====================================================================
+                      00007 
+                      00008     LIST   p=16F84A
+                      00009     #INCLUDE <p16F84a.inc>
+                      00001         LIST
+                      00002 
+                      00003 ;==========================================================================
+                      00004 ; Build date : Jan 06 2020
+                      00005 ;  MPASM PIC16F84A processor include
+                      00006 ; 
+                      00007 ;  (c) Copyright 1999-2020 Microchip Technology, All rights reserved
+                      00008 ;==========================================================================
+                      00009 
+                      00209         LIST
+2007   3FF1           00010     __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
+                      00011 
+                      00012 ;********************** Kintamieji *************************
+  0000000C            00013 Wreg  EQU 0Ch    ; Registras W registro turiniui i?saugoti
+  0000000D            00014 Stat  EQU 0Dh    ; Registras STATUS registro turiniui i?saugoti
+  0000000E            00015 Kint1 EQU 0Eh    ; Registras pertrauk?i? skaitikliui (16 kart?)
+  0000000F            00016 Kint2 EQU 0Fh    ; Registras pagrindin?s programos v?linimo ciklui
+  00000010            00017 Kint3 EQU 10h    ; Registras pagrindin?s programos v?linimo ciklui
+                      00018 ;**********************************************************
+                      00019 
+                      00020     ORG 0x000            ; Pradinis programos adresas po Reset
+0000   2???           00021     goto Pagrindineprogr
+                      00022 
+                      00023 ;********** Pertraukties programa laikui skai?iuoti ***********
+                      00024     ORG 0x004            ; Pertraukties vektoriaus adresas
+0004   008C           00025     movwf  Wreg          ; I?saugoti W registro turin?
+0005   0803           00026     movf   STATUS, 0     ; Perkelti STATUS registro turin? ? W
+0006   008D           00027     movwf  Stat          ; I?saugoti STATUS registro turin?
+                      00028 
+0007   110B           00029     bcf    INTCON, 2     ; I?valyti pertraukties po?ymio bit? T0IF (INTCON, 2)
+                      00030 
+0008   0B8E           00031     decfsz Kint1, 1      ; Atimti 1 i? Kint1; kai Kint1 = 0, per?okti goto Ten
+0009   2???           00032     goto   Ten           ; Jei Kint1 != 0, pereiti prie ?ym?s Ten
+                      00033 
+000A   3010           00034     movlw  d'16'         ; ?kelti 16 ? W registr?
+000B   008E           00035     movwf  Kint1         ; Atnaujinti Kint1 reik?m? (16)
+000C   0386           00036     decf   PORTB, 1      ; Padidinti PORTB registro turin? vienetu (sekund?i? skaitiklis)
+                      00037 
+000D                  00038 Ten:
+                      00039     ;KEITIMAS
+000D   300B           00040     movlw  d'11'         ; ?kelti pradin? TMR0 skai?i? (12)
+000E   0081           00041     movwf  TMR0
+000F   080D           00042     movf   Stat, 0       ; Atkurti STATUS registro turin?
+0010   0083           00043     movwf  STATUS
+MPASM 5.87                        LAB8_6.ASM   11-5-2026  12:36:20         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0011   080C           00044     movf   Wreg, 0       ; Atkurti W registro turin?
+0012   0009           00045     retfie               ; Gr??ti i? pertraukties ? pagrindin? program?
+                      00046 ;*******************************************************
+                      00047 
+0013                  00048 Pagrindineprogr:
+0013   0185           00049     clrf   PORTA         ; I?valyti PORTA registr?
+0014   0186           00050     clrf   PORTB         ; I?valyti PORTB registr?
+0015   30FF           00051     movlw d'255'
+0016   0086           00052     movwf PORTB
+                      00053 
+0017   1683           00054     bsf    STATUS, 5     ; Pereiti ? 1 duomen? atminties bank?
+0018   3000           00055     movlw  b'00000000'
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0019   0086           00056     movwf  TRISB         ; Nustatyti B prievado i?vadus duomenims i?vesti
+001A   3000           00057     movlw  b'00000'
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+001B   0085           00058     movwf  TRISA         ; Nustatyti A prievado i?vadus duomenims i?vesti
+001C   1283           00059     bcf    STATUS, 5     ; Gr??ti ? 0 duomen? atminties bank?
+                      00060     ;KEITIMAS
+001D   300B           00061     movlw  d'11'         ; TMR0 pradin? vert?
+001E   0081           00062     movwf  TMR0
+001F   3010           00063     movlw  d'16'         ; Pradinis pertrauk?i? skaitiklis Kint1 = 16
+0020   008E           00064     movwf  Kint1
+                      00065 
+0021   018B           00066     clrf   INTCON        ; I?valyti INTCON registr?
+0022   1683           00067     bsf    STATUS, 5     ; Pereiti ? 1 bank?
+0023   30C7           00068     movlw  b'11000111'   ; T0CS=0 (laikmatis), PSA=0 (daliklis TMR0), PS2-PS0=111 (1:256)
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0024   0081           00069     movwf  OPTION_REG
+0025   1283           00070     bcf    STATUS, 5     ; Gr??ti ? 0 bank?
+                      00071 
+0026   168B           00072     bsf    INTCON, T0IE  ; Leisti pertraukt?, persipild?ius TMR0 registrui
+0027   178B           00073     bsf    INTCON, GIE   ; Leisti visas pertrauktis
+                      00074 
+                      00075 ;**************** ?emo da?nio impuls? generatorius ***********
+0028                  00076 Start:
+0028   300E           00077     movlw  b'01110'      ; ?jungti RA1-RA3 prievado i?vadus
+0029   0085           00078     movwf  PORTA
+002A                  00079 Ciklas1:
+002A   0B8F           00080     decfsz Kint2, 1
+002B   2???           00081     goto   Ciklas1
+002C   0B90           00082     decfsz Kint3, 1
+002D   2???           00083     goto   Ciklas1
+                      00084 
+002E   3000           00085     movlw  b'00000'      ; I?jungti RA1-RA3 prievado i?vadus
+002F   0085           00086     movwf  PORTA
+0030                  00087 Ciklas2:
+0030   0B8F           00088     decfsz Kint2, 1
+0031   2???           00089     goto   Ciklas2
+0032   0B90           00090     decfsz Kint3, 1
+0033   2???           00091     goto   Ciklas2
+                      00092 
+0034   2???           00093     goto   Start         ; Cikli?kai kartoti generatoriaus darb?
+MPASM 5.87                        LAB8_6.ASM   11-5-2026  12:36:20         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00094 
+3FF1                  00095     END                  ; Programos pabaiga
+MPASM 5.87                        LAB8_6.ASM   11-5-2026  12:36:20         PAGE  4
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+C                                 00000000
+Ciklas1                           0000002A
+Ciklas2                           00000030
+DC                                00000001
+EEADR                             00000009
+EECON1                            00000088
+EECON2                            00000089
+EEDATA                            00000008
+EEIE                              00000006
+EEIF                              00000004
+F                                 00000001
+FSR                               00000004
+GIE                               00000007
+INDF                              00000000
+INTCON                            0000000B
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+IRP                               00000007
+Kint1                             0000000E
+Kint2                             0000000F
+Kint3                             00000010
+NOT_PD                            00000003
+NOT_RBPU                          00000007
+NOT_TO                            00000004
+OPTION_REG                        00000081
+PCL                               00000002
+PCLATH                            0000000A
+PORTA                             00000005
+PORTB                             00000006
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+Pagrindineprogr                   00000013
+RA0                               00000000
+RA1                               00000001
+RA2                               00000002
+RA3                               00000003
+RA4                               00000004
+RB0                               00000000
+RB1                               00000001
+RB2                               00000002
+RB3                               00000003
+RB4                               00000004
+RB5                               00000005
+RB6                               00000006
+RB7                               00000007
+RBIE                              00000003
+RBIF                              00000000
+RD                                00000000
+RP0                               00000005
+RP1                               00000006
+MPASM 5.87                        LAB8_6.ASM   11-5-2026  12:36:20         PAGE  5
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+STATUS                            00000003
+Start                             00000028
+Stat                              0000000D
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+TMR0                              00000001
+TMR0IE                            00000005
+TMR0IF                            00000002
+TRISA                             00000085
+TRISA0                            00000000
+TRISA1                            00000001
+TRISA2                            00000002
+TRISA3                            00000003
+TRISA4                            00000004
+TRISB                             00000086
+TRISB0                            00000000
+TRISB1                            00000001
+TRISB2                            00000002
+TRISB3                            00000003
+TRISB4                            00000004
+TRISB5                            00000005
+TRISB6                            00000006
+TRISB7                            00000007
+Ten                               0000000D
+W                                 00000000
+WR                                00000001
+WREN                              00000002
+WRERR                             00000003
+Wreg                              0000000C
+Z                                 00000002
+_CONFIG                           00002007
+_CP_OFF                           00003FFF
+_CP_ON                            0000000F
+_DEVID1                           00002006
+_FOSC_EXTRC                       00003FFF
+_FOSC_HS                          00003FFE
+_FOSC_LP                          00003FFC
+_FOSC_XT                          00003FFD
+_HS_OSC                           00003FFE
+_IDLOC0                           00002000
+_IDLOC1                           00002001
+_IDLOC2                           00002002
+_IDLOC3                           00002003
+_LP_OSC                           00003FFC
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDTE_OFF                         00003FFB
+_WDTE_ON                          00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+MPASM 5.87                        LAB8_6.ASM   11-5-2026  12:36:20         PAGE  6
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+_XT_OSC                           00003FFD
+__16F84A                          00000001
+
+Errors   :     0
+Warnings :     0 reported,     0 suppressed
+Messages :     3 reported,     0 suppressed
+
+

@@ -1,0 +1,9 @@
+Warning[205] ..\LAB3_3.ASM 1 : Found directive in column 1. (list)
+Warning[205] ..\LAB3_3.ASM 3 : Found directive in column 1. (__CONFIG)
+Warning[207] ..\LAB3_3.ASM 5 : Found label after column 1. (Var1)
+Warning[207] ..\LAB3_3.ASM 6 : Found label after column 1. (Var2)
+Message[302] ..\LAB3_3.ASM 11 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] ..\LAB3_3.ASM 13 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Warning[207] ..\LAB3_3.ASM 19 : Found label after column 1. (Start)
+Warning[207] ..\LAB3_3.ASM 21 : Found label after column 1. (Cycle1)
+Warning[207] ..\LAB3_3.ASM 28 : Found label after column 1. (Cycle2)

@@ -1,0 +1,12 @@
+Warning[205] ..\LAB6_3.ASM 2 : Found directive in column 1. (list)
+Warning[205] ..\LAB6_3.ASM 4 : Found directive in column 1. (__CONFIG)
+Warning[207] ..\LAB6_3.ASM 5 : Found label after column 1. (Var1)
+Warning[207] ..\LAB6_3.ASM 6 : Found label after column 1. (Num1)
+Warning[207] ..\LAB6_3.ASM 7 : Found label after column 1. (Num2)
+Message[302] ..\LAB6_3.ASM 15 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] ..\LAB6_3.ASM 17 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Warning[207] ..\LAB6_3.ASM 20 : Found label after column 1. (Start)
+Warning[207] ..\LAB6_3.ASM 36 : Found label after column 1. (Subrout1)
+Warning[207] ..\LAB6_3.ASM 41 : Found label after column 1. (Subrout2)
+Warning[207] ..\LAB6_3.ASM 47 : Found label after column 1. (Delay)
+Warning[207] ..\LAB6_3.ASM 48 : Found label after column 1. (Cycle)

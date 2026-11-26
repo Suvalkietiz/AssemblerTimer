@@ -1,0 +1,16 @@
+Warning[205] ..\LAB8_5.ASM 2 : Found directive in column 1. (list)
+Warning[205] ..\LAB8_5.ASM 4 : Found directive in column 1. (__CONFIG)
+Warning[207] ..\LAB8_5.ASM 5 : Found label after column 1. (Wreg)
+Warning[207] ..\LAB8_5.ASM 6 : Found label after column 1. (Stat)
+Warning[207] ..\LAB8_5.ASM 7 : Found label after column 1. (Kint1)
+Warning[207] ..\LAB8_5.ASM 8 : Found label after column 1. (Kint2)
+Warning[207] ..\LAB8_5.ASM 9 : Found label after column 1. (Kint3)
+Warning[207] ..\LAB8_5.ASM 34 : Found label after column 1. (Ten)
+Warning[207] ..\LAB8_5.ASM 42 : Found label after column 1. (Pagrindineprogr)
+Message[302] ..\LAB8_5.ASM 49 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] ..\LAB8_5.ASM 51 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] ..\LAB8_5.ASM 61 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Warning[207] ..\LAB8_5.ASM 68 : Found label after column 1. (Start)
+Warning[207] ..\LAB8_5.ASM 70 : Found label after column 1. (Ciklas1)
+Warning[207] ..\LAB8_5.ASM 76 : Found label after column 1. (Ciklas2)
+Warning[205] ..\LAB8_5.ASM 85 : Found directive in column 1. (END)
