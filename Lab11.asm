@@ -14,6 +14,7 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  laikas2 EQU 15h
  laikas3 EQU 16h
  laikas4 EQU 17h
+ laikas5 EQU 1Ah
  
  busena EQU 18h
  Wreg  EQU 19h    ; Registras W registro turiniui i?saugoti
@@ -61,6 +62,7 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  clrf laikas2
  clrf laikas3
  clrf laikas4
+ clrf laikas5
  clrf busena ; new
  clrf   INTCON	   ; new
  bcf STATUS, Z
@@ -197,11 +199,14 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  clrf laikas0 ; ????
  clrf laikas1 ; ????
  clrf laikas2 ; ????
+ clrf laikas3
+ clrf laikas4
+ clrf laikas5
  
  Start
  call IncSecond
- ;call Velin2
- call Velin1
+ call Velin2
+ ;call Velin1
  goto Start
  
  goto $
@@ -431,11 +436,34 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  call Komanda
  call Velin100mks
  incf laikas4,1
+ movf laikas5,0
+ sublw d'2'
+ btfss STATUS,Z
+ goto Tikr10
  movf laikas4,0
  sublw d'4'
  btfsc STATUS,Z
  goto Start1
  
+ Tikr10
+ movf laikas4,0
+ sublw d'10'
+ btfss STATUS,Z
+ goto RodytiVal
+ clrf laikas4
+ incf laikas5,1
+ movlw b'10000000'
+ call Komanda
+ call Velin100mks
+ movf laikas5,0
+ call lentele
+ call Duomenys
+ call Velin100mks
+ movlw b'10000001'
+ call Komanda
+ call Velin100mks
+ 
+ RodytiVal
  movf laikas4,0
  call lentele
  call Duomenys
