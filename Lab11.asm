@@ -134,7 +134,7 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  call Duomenys
  
  call Velin100mks
- movlw '0'
+ movlw ':'
  call Duomenys
  
  call Velin100mks
@@ -146,7 +146,7 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  call Duomenys
  
  call Velin100mks
- movlw '0'
+ movlw ':'
  call Duomenys
  
  call Velin100mks
@@ -200,8 +200,8 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  
  Start
  call IncSecond
- call Velin2
- ;call Velin1
+ ;call Velin2
+ call Velin1
  goto Start
  
  goto $
@@ -279,7 +279,7 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  return
  
  Velin1
- movlw d'7'
+ movlw d'1'
  movwf Kint4
  ciklas4
  btfsc PORTA,1        ; RA1=1 (nepaspaustas) -> praleisti goto
@@ -357,7 +357,7 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  call Velin100mks
  incf laikas1, 1
  movf laikas1, 0
- sublw d'10'
+ sublw d'6'
  btfsc STATUS, Z
  call skiltis6
  
@@ -374,8 +374,8 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  movlw '0'
  call Duomenys
  call Velin100mks
- clrf laikas1
- movlw b'10000101'
+ clrf laikas1 
+ movlw b'10000100'
  call Komanda
  call Velin100mks
  incf laikas2,1
@@ -388,23 +388,26 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  call lentele
  call Duomenys
  call Velin100mks
+ movlw ':'
+ call Duomenys
+ call Velin100mks
  return
  
  
  skiltis5
- movlw b'10000101'
+ movlw b'10000100'
  call Komanda
  call Velin100mks
  movlw '0'
  call Duomenys
  call Velin100mks
  clrf laikas2
- movlw b'10000100'
+ movlw b'10000011'
  call Komanda
  call Velin100mks
  incf laikas3,1
  movf laikas3,0
- sublw d'10'
+ sublw d'6'
  btfsc STATUS,Z
  call skiltis4
  
@@ -417,24 +420,27 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  
  
  skiltis4
- movlw b'10000100'
+ movlw b'10000011'
  call Komanda
  call Velin100mks
  movlw '0'
  call Duomenys
  call Velin100mks
  clrf laikas3
- movlw b'10000011'
+ movlw b'10000001'
  call Komanda
  call Velin100mks
  incf laikas4,1
  movf laikas4,0
- sublw d'10'
+ sublw d'4'
  btfsc STATUS,Z
  goto Start1
  
  movf laikas4,0
  call lentele
+ call Duomenys
+ call Velin100mks
+ movlw ':'
  call Duomenys
  call Velin100mks
  return
@@ -460,4 +466,7 @@ END
 ; 13 lab ykeliamas ir keiciamas ne tik laikas
 ; bet ir data
 
+  
+ ; kai pasiekia 2 tada tikrini kad nevirsutu 4
+ ; kai pasiekia 24 tada nunulini
  
