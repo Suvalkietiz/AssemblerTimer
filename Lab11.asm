@@ -23,6 +23,8 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  E EQU 2
  RS EQU 3
  
+ Klav EQU 1Bh
+ 
  ORG 0x000
  goto Main
  
@@ -51,6 +53,21 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
     retfie               ; Gr??ti i? pertraukties ? pagrindin? program?
 
  ;**********************************************************
+ lentele
+ addwf PCL, 1
+ retlw '0'
+ retlw '1'
+ retlw '2'
+ retlw '3'
+ retlw '4'
+ retlw '5'
+ retlw '6'
+ retlw '7'
+ retlw '8'
+ retlw '9'
+ 
+ 
+ 
  Main:
  clrf PORTA
  clrf PORTB
@@ -228,6 +245,65 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  call Velin100mks
  return
  
+ IncMinute
+ call Velin100mks
+ movlw b'10000100'
+ call Komanda
+ call Velin100mks
+ incf laikas2, 1
+ movf laikas2, 0
+ sublw d'10'
+ btfsc STATUS, Z
+ call skiltis5
+ movf laikas2, 0
+ call lentele
+ call Duomenys
+ call Velin100mks
+ return
+ 
+ 
+  IncHour
+ call Velin100mks
+ incf laikas4, 1
+ movf laikas5, 0
+ sublw d'2'
+ btfss STATUS,Z
+ goto IncHour_Tikr10
+ movf laikas4,0
+ sublw d'4'
+ btfss STATUS,Z
+ goto IncHour_Show
+ clrf laikas4
+ clrf laikas5
+ goto IncHour_Draw
+ IncHour_Tikr10
+ movf laikas4, 0
+ sublw d'10'
+ btfss STATUS, Z
+ goto IncHour_Show
+ clrf laikas4
+ incf laikas5, 1
+ IncHour_Draw
+ movlw b'10000000'
+ call Komanda
+ call Velin100mks
+ movf laikas5,0
+ call lentele
+ call Duomenys
+ call Velin100mks
+ IncHour_Show
+ movlw b'10000001'
+ call Komanda
+ call Velin100mks
+ movf laikas4,0
+ call lentele
+ call Duomenys
+ call Velin100mks
+ return
+ 
+ 
+ 
+ 
  Komanda
  bcf PORTA, RS
  movwf PORTB
@@ -287,46 +363,72 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  movlw d'1'
  movwf Kint4
  ciklas4
- btfsc PORTA,1        ; RA1=1 (nepaspaustas) -> praleisti goto
- call Pauze               ; RA1=0 (paspaustas) -> sustoti am?inai
+ btfss PORTA,0        ; RA1=1 (nepaspaustas) -> praleisti goto
+ goto Ne1
+ btfsc PORTA,1
+ call Pauze
+ Ne1
  decfsz Kint1,1
  goto ciklas4
  decfsz Kint4,1
  goto ciklas4
  return
  
- Pauze 
- call Velin5ms        ; apsauga nuo virp?jimo
- btfsc PORTA,1        ; 1. laukti, kol atleis pirm? paspaudim?
- goto Pauze
+ ReadKeys                  ; W = 0 none, 1 = M3, 2 = M2, 3 = M1
+ movf PORTA,0
+ andlw b'00000011'
+ return
+
+ WaitFree                  ; wait until all buttons are released
+ call ReadKeys
+ btfss STATUS,Z
+ goto WaitFree
  call Velin5ms
- 
- Pauze2
- btfss PORTA,0; padidinti laiko sekundes jeigu paspaustas mygtukas
- goto TikrintiRA1
- call IncSecond
- LauktiAtleidimo
- btfsc PORTA,0
- goto LauktiAtleidimo
- call Velin5ms
- TikrintiRA1
- 
- btfss PORTA,1        ; 2. laukti antro paspaudimo (RA1=1)
+ return
+
+ Pauze
+ call Velin5ms             ; debounce
+ call ReadKeys
+ sublw d'3'
+ btfss STATUS,Z            ; RA0 and RA1 both still 1 (M1)?
+ return                    ; no -> false alarm, keep counting
+ call WaitFree             ; wait for M1 to be released
+
+ Pauze2                    ; frozen: wait for a key
+ call ReadKeys
+ btfsc STATUS,Z
  goto Pauze2
- call Velin5ms
- 
+ call Velin5ms             ; debounce
+ call ReadKeys
+ movwf Klav
+ movf Klav,0
+ btfsc STATUS,Z
+ goto Pauze2               ; it was only noise
+ sublw d'3'
+ btfsc STATUS,Z
+ goto Pauze4               ; M1 -> resume
+ btfsc Klav,0
+ goto Pauze3               ; RA0 only = M3 -> hours
+ call IncMinute            ; RA1 only = M2 -> minutes
+ goto Pauze5
  Pauze3
- btfsc PORTA,1        ; 3. laukti, kol atleis antr? paspaudim?
- goto Pauze3
- call Velin5ms
- return               ; skai?iavimas t?siasi
+ call IncHour
+ Pauze5
+ call WaitFree
+ goto Pauze2
+ Pauze4
+ call WaitFree             ; wait for M1 to be released
+ return
  
  Velin2
  movlw d'3'
  movwf Kint6
  ciklas5
- btfsc PORTA,1        ; RA1=1 (nepaspaustas) -> praleisti goto
- call Pauze               ; RA1=0 (paspaustas) -> sustoti am?inai
+ btfss PORTA,0        ; RA1=1 (nepaspaustas) -> praleisti goto
+ goto Ne2
+ btfsc PORTA,1
+ call Pauze
+ Ne2
  decfsz Kint1,1
  goto ciklas5
  decfsz Kint5,1
@@ -334,19 +436,9 @@ __CONFIG _XT_OSC & _WDT_OFF & _PWRTE_ON & _CP_OFF
  decfsz Kint6,1
  goto ciklas5
  return
+
  
- lentele
- addwf PCL, 1
- retlw '0'
- retlw '1'
- retlw '2'
- retlw '3'
- retlw '4'
- retlw '5'
- retlw '6'
- retlw '7'
- retlw '8'
- retlw '9'
+
  
  skiltis7
  call Velin100mks
@@ -497,4 +589,8 @@ END
   
  ; kai pasiekia 2 tada tikrini kad nevirsutu 4
  ; kai pasiekia 24 tada nunulini
+ 
+ 
+ ;12-03
+ ;truksta kad mygtuku gali prideti minutes ir kitu mygtuku valandas
  
